@@ -246,7 +246,7 @@
     var list = el("div", "cases");
     G.cases.forEach(function (c) {
       var rec = getRecord("case:" + c.id);
-      var b = el("button", "case", "<h3>" + esc(c.title) + "</h3><span>" + c.screens.length + " экрана" + (rec ? " · ваш лучший результат " + rec + " из " + c.screens.length : "") + "</span>");
+      var b = el("button", "case", "<h3>" + esc(c.title) + "</h3>" + (rec ? "<span>Ваш лучший результат: " + rec + " из " + c.screens.length + "</span>" : ""));
       b.type = "button"; b.style.setProperty("--c", c.color);
       b.onclick = function () { playCase(c); };
       list.appendChild(b);
@@ -271,7 +271,7 @@
       var s = screen();
       var top = el("div", "top");
       var back = el("button", "back", "← К кейсам"); back.onclick = casesMenu; top.appendChild(back);
-      top.appendChild(el("div", "kicker", "Экран " + (st.n + 1) + " из " + c.screens.length));
+      top.appendChild(el("div", "kicker", "Шаг " + (st.n + 1) + " из " + c.screens.length));
       s.appendChild(top);
       var hud = el("div", "hud");
       scoreEl = el("div", "score", st.score); hud.appendChild(scoreEl);
@@ -298,7 +298,7 @@
           }
           if (allOk) {
             st.score++; scoreEl.textContent = st.score; scoreEl.classList.add("pop");
-            if (sc.questions.length > 1) combo("Экран пройден · +1");
+            if (sc.questions.length > 1) combo("Шаг пройден · +1");
           }
           if (sc.reveal) {
             var rv = el("div", "sticker reveal", '<div class="tag">Открылись новые данные</div><div class="sit">' + esc(sc.reveal) + "</div>");
@@ -340,7 +340,7 @@
 
     var detail = mode === "warmup"
       ? (st.answered ? "Верно " + st.right + " из " + st.answered + "." : "Ни одной карточки не решено.") + (st.bonus ? " Бонусов за серии: " + st.bonus + "." : " Серия из трёх верных с первой попытки даёт бонус.") + (st.left <= 0 ? " Время вышло." : "")
-      : "Экранов пройдено без ошибок до конца: " + st.score + " из " + st.max + ".";
+      : "Шагов пройдено верно: " + st.score + " из " + st.max + ".";
     var res = el("div", "result",
       '<div class="kicker">Ваш результат</div>' +
       '<div class="big">' + st.score + " <small>из " + st.max + "</small></div>" +
